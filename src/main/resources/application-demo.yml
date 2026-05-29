@@ -1,0 +1,53 @@
+
+spring:
+  application:
+    name: legend-alibaba-ai-models
+  profiles:
+   active: dev
+
+  main: 
+   allow-circular-references: true
+   allow-bean-definition-overriding: true
+   keep-alive: true
+
+  ai:
+    dashscope:
+      api-key: sk-
+      chat:
+       options: 
+        model: qwen-max
+        #temperature: 0.1  # 渗透测试决策需要低随机性
+        timeout: 1200000  # 20分钟
+    openai:
+      api-key: sk-placeholder
+
+
+legend:
+ ai:
+    model:
+      enabled: true
+      default-model: deepseek.deepseek-v4-pro
+      providers:
+        dashscope:
+          name: 通义千问
+          base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+          api-key: 
+          models:
+            qwen-max:
+              version: qwen-max
+              temperature: 0.7
+              max-tokens: 2000
+              enabled: true
+              description: 适合教案生成、课件生成
+        deepseek:
+          name: DeepSeek
+          base-url: https://api.deepseek.com
+          api-key: sk-
+          models:
+            deepseek-v4-pro:
+              temperature: 0.7
+              max-tokens: 4000
+              enabled: true
+              description: DeepSeek V4 Pro 对话模型
+
+
